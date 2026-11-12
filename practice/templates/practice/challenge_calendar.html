@@ -1,0 +1,562 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CodeMaster | Coding Calendar</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080b14;
+            color: white;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #00ff99;
+            text-decoration: none;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #00ff99;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #151c2c;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #26344a;
+        }
+
+        .stat-card h3 {
+            color: #aaa;
+            font-size: 13px;
+            font-weight: normal;
+        }
+
+        .stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 12px;
+            color: #00ff99;
+        }
+
+        /* CALENDAR */
+
+        .calendar {
+            background: #151c2c;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #26344a;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .calendar-header h2 {
+            color: #00ff99;
+            text-align: center;
+        }
+
+        .nav-btn {
+            background: #00cc88;
+            color: #080b14;
+            padding: 10px 15px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: #00ff99;
+        }
+
+        .weekdays,
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .weekdays div {
+            text-align: center;
+            color: #aaa;
+            padding: 12px 0;
+            font-weight: bold;
+        }
+
+        .day {
+            min-height: 85px;
+            background: #202a3d;
+            border-radius: 9px;
+            padding: 10px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .day.clickable {
+            cursor: pointer;
+        }
+
+        .day.clickable:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.2);
+        }
+
+        .empty {
+            background: transparent;
+            border: none;
+        }
+
+        .day-number {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .day-status {
+            display: block;
+            font-size: 10px;
+            margin-top: 10px;
+        }
+
+        /* COMPLETED */
+
+        .completed {
+            background: #087b4b;
+            color: white;
+        }
+
+        /* MISSED */
+
+        .missed {
+            background: #8b2929;
+            color: white;
+        }
+
+        /* TODAY */
+
+        .today {
+            background: #e5b92c;
+            color: #111;
+            border: 2px solid white;
+        }
+
+        /* UPCOMING */
+
+        .upcoming {
+            background: #202a3d;
+            border: 2px solid #398cff;
+        }
+
+        /* NO CHALLENGE */
+
+        .no-challenge {
+            background: #202a3d;
+            color: #777;
+        }
+
+        .challenge-title {
+            display: block;
+            font-size: 9px;
+            color: inherit;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        /* PROGRESS */
+
+        .progress-section {
+            margin-top: 25px;
+            background: #202a3d;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .progress-section h3 {
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #080b14;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #00ff99;
+            border-radius: 20px;
+            width: {{ completion_percentage }}%;
+            transition: width 0.5s;
+        }
+
+        .progress-text {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        /* LEGEND */
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 25px;
+            color: #ccc;
+        }
+
+        .legend span {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+        }
+
+        .dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 3px;
+        }
+
+        .green {
+            background: #087b4b;
+        }
+
+        .red {
+            background: #8b2929;
+        }
+
+        .yellow {
+            background: #e5b92c;
+        }
+
+        .blue {
+            background: #202a3d;
+            border: 2px solid #398cff;
+        }
+
+        .grey {
+            background: #202a3d;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 750px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .calendar {
+                padding: 12px;
+            }
+
+            .weekdays,
+            .days {
+                gap: 4px;
+            }
+
+            .day {
+                min-height: 65px;
+                padding: 7px 2px;
+            }
+
+            .day-number {
+                font-size: 14px;
+            }
+
+            .day-status {
+                font-size: 8px;
+                margin-top: 7px;
+            }
+
+            .challenge-title {
+                font-size: 7px;
+            }
+
+            .calendar-header h2 {
+                font-size: 16px;
+            }
+
+            .nav-btn {
+                padding: 8px;
+                font-size: 10px;
+            }
+        }
+
+        @media(max-width: 380px) {
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat-card {
+                padding: 13px;
+            }
+
+            .stat-card p {
+                font-size: 22px;
+            }
+
+            .calendar-header {
+                gap: 5px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/" class="back-link">
+        ← Back to Home
+    </a>
+
+    <h1>📅 Coding Calendar</h1>
+
+    <p class="subtitle">
+        Track your daily coding challenges and maintain your streak!
+    </p>
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Challenges</h3>
+            <p>{{ total_challenges }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed</h3>
+            <p>{{ completed_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Missed Days</h3>
+            <p>{{ missed_count }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Points Earned</h3>
+            <p>{{ points_earned }}</p>
+        </div>
+
+    </div>
+
+    <!-- CALENDAR -->
+
+    <div class="calendar">
+
+        <div class="calendar-header">
+
+            <a class="nav-btn"
+               href="?month={{ previous_month }}&year={{ previous_year }}">
+                ❮ Previous
+            </a>
+
+            <h2>
+                {{ month_name }} {{ year }}
+            </h2>
+
+            <a class="nav-btn"
+               href="?month={{ next_month }}&year={{ next_year }}">
+                Next ❯
+            </a>
+
+        </div>
+
+        <!-- WEEKDAYS -->
+
+        <div class="weekdays">
+
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+
+        </div>
+
+        <!-- CALENDAR DATES -->
+
+        <div class="days">
+
+            {% for week in weeks %}
+
+                {% for item in week %}
+
+                    {% if item is None %}
+
+                        <div class="day empty"></div>
+
+                    {% else %}
+
+                        <div
+                            class="day {{ item.status }} {% if item.challenge %}clickable{% endif %}"
+
+                            {% if item.challenge %}
+                                onclick="window.location.href='/question/{{ item.challenge.question.id }}/'"
+                                title="Open {{ item.challenge.question.title }}"
+                            {% endif %}
+                        >
+
+                            <span class="day-number">
+                                {{ item.day }}
+                            </span>
+
+                            {% if item.status == 'completed' %}
+
+                                <span class="day-status">
+                                    ✓ Completed
+                                </span>
+
+                            {% elif item.status == 'missed' %}
+
+                                <span class="day-status">
+                                    ✕ Missed
+                                </span>
+
+                            {% elif item.status == 'today' %}
+
+                                <span class="day-status">
+                                    ★ Today
+                                </span>
+
+                            {% elif item.status == 'upcoming' %}
+
+                                <span class="day-status">
+                                    Upcoming
+                                </span>
+
+                            {% else %}
+
+                                <span class="day-status">
+                                    No Challenge
+                                </span>
+
+                            {% endif %}
+
+                            {% if item.challenge %}
+
+                                <span class="challenge-title">
+                                    {{ item.challenge.question.title }}
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            {% endfor %}
+
+        </div>
+
+        <!-- LEGEND -->
+
+        <div class="legend">
+
+            <span>
+                <i class="dot green"></i>
+                Completed
+            </span>
+
+            <span>
+                <i class="dot red"></i>
+                Missed
+            </span>
+
+            <span>
+                <i class="dot yellow"></i>
+                Today
+            </span>
+
+            <span>
+                <i class="dot blue"></i>
+                Upcoming
+            </span>
+
+            <span>
+                <i class="dot grey"></i>
+                No Challenge
+            </span>
+
+        </div>
+
+        <!-- MONTHLY PROGRESS -->
+
+        <div class="progress-section">
+
+            <h3>📊 Monthly Completion Progress</h3>
+
+            <div class="progress-bar">
+
+                <div class="progress-fill"></div>
+
+            </div>
+
+            <p class="progress-text">
+                {{ completion_percentage }}% of monthly challenges completed
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

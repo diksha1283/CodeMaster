@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ question.title }} - CodeMaster</title>
+
+    <style>
+        body {
+            background: #f3e8ff;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #6b21a8;
+        }
+
+        .section {
+            background: #f8f5ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        button {
+            background: #7e22ce;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #581c87;
+        }
+
+        a {
+            color: #7e22ce;
+            text-decoration: none;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>{{ question.title }}</h1>
+
+    <div class="section">
+        <h3>Problem Description</h3>
+        <p>{{ question.description }}</p>
+    </div>
+
+    <div class="section">
+        <h3>Difficulty</h3>
+        <p>{{ question.difficulty }}</p>
+    </div>
+
+    <div class="section">
+        <h3>Sample Input</h3>
+        <p>{{ question.sample_input }}</p>
+    </div>
+
+    <div class="section">
+        <h3>Sample Output</h3>
+        <p>{{ question.sample_output }}</p>
+    </div>
+
+    <hr>
+
+    {% if user.is_authenticated %}
+
+    <hr>
+
+<h2 style="color:#6b21a8;">💻 Code Editor</h2>
+
+    <form method="POST" action="{% url 'run_code' %}">
+    {% csrf_token %}
+
+    <input type="hidden" name="question_id" value="{{ question.id }}">
+
+    <div class="section">
+
+        <label><b>Select Language:</b></label>
+
+        <select name="language" required
+                style="padding:10px; width:100%; margin-top:10px;">
+
+            <option value="python">Python</option>
+            <option value="java">Java</option>
+            <option value="cpp">C++</option>
+
+        </select>
+
+        <br><br>
+
+        <label><b>Write Your Code:</b></label>
+
+        <textarea name="source_code" required
+                  rows="12"
+                  style="width:100%; padding:10px; margin-top:10px; box-sizing:border-box; font-family:monospace;"
+                  placeholder="Write your program here..."></textarea>
+
+        <br><br>
+
+        <label><b>Custom Input (Optional):</b></label>
+
+        <textarea name="stdin"
+                  rows="4"
+                  style="width:100%; padding:10px; margin-top:10px; box-sizing:border-box;"
+                  placeholder="Enter input here..."></textarea>
+
+        <br><br>
+
+        <button type="submit">▶ Run Code</button>
+
+    </div>
+
+</form>
+
+<hr>
+
+        {% if is_solved %}
+
+            <p class="success">
+                ✓ Congratulations! You have solved this question.
+            </p>
+
+        {% else %}
+
+            <form method="POST"
+                  action="{% url 'mark_solved' question.id %}">
+
+                {% csrf_token %}
+
+                <button type="submit">
+                    ✓ Mark as Solved
+                </button>
+
+            </form>
+
+        {% endif %}
+
+        <br>
+
+        <a href="{% url 'my_solved_questions' %}">
+            View My Solved Questions
+        </a>
+
+    {% else %}
+
+        <p>Please login to track your progress.</p>
+
+        <a href="{% url 'login' %}">Login</a>
+
+    {% endif %}
+
+    <br><br>
+
+    <a href="{% url 'home' %}">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

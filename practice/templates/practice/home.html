@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CodeMaster | Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080b14;
+            color: white;
+            padding: 25px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px 30px;
+            background: #111827;
+            border: 1px solid #252d42;
+            border-radius: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #a78bfa;
+        }
+
+        .navbar a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            margin: 5px;
+            background: #252d42;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: #7c3aed;
+        }
+
+        .navbar .calendar-nav {
+            background: #087b4b;
+            border: 1px solid #00ff99;
+        }
+
+        .navbar .calendar-nav:hover {
+            background: #00a86b;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 15px 35px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            color: #a78bfa;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #a1a1aa;
+            font-size: 17px;
+        }
+
+        /* DAILY CHALLENGE */
+
+        .daily-card {
+            max-width: 1100px;
+            margin: 20px auto 25px;
+            padding: 30px;
+            border-radius: 18px;
+            background: linear-gradient(120deg, #3b0764, #312e81, #1e1b4b);
+            border: 1px solid #8b5cf6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .daily-card h2 {
+            color: #facc15;
+            margin-bottom: 12px;
+        }
+
+        .daily-card p {
+            color: #ddd6fe;
+            line-height: 1.7;
+        }
+
+        .daily-btn {
+            display: inline-block;
+            padding: 15px 24px;
+            border-radius: 10px;
+            background: #facc15;
+            color: #17152d;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .daily-btn:hover {
+            background: #fde68a;
+            transform: translateY(-3px);
+        }
+
+        /* CODING CALENDAR */
+
+        .calendar-card {
+            max-width: 1100px;
+            margin: 25px auto 35px;
+            padding: 30px;
+            border-radius: 18px;
+            background: linear-gradient(120deg, #064e3b, #065f46, #022c22);
+            border: 1px solid #00ff99;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 0 15px rgba(0, 255, 153, 0.12);
+            transition: 0.3s;
+        }
+
+        .calendar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 22px rgba(0, 255, 153, 0.3);
+        }
+
+        .calendar-info h2 {
+            color: #00ff99;
+            margin-bottom: 12px;
+        }
+
+        .calendar-info p {
+            color: #d1fae5;
+            line-height: 1.7;
+        }
+
+        .calendar-btn {
+            display: inline-block;
+            padding: 15px 24px;
+            border-radius: 10px;
+            background: #00ff99;
+            color: #052e16;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .calendar-btn:hover {
+            background: #86efac;
+            transform: translateY(-3px);
+        }
+
+        /* CODING STREAK WIDGET */
+
+        .streak-section {
+            max-width: 1100px;
+            margin: 25px auto 35px;
+            padding: 28px;
+            background: linear-gradient(120deg, #1c1917, #292524, #171717);
+            border: 1px solid #f97316;
+            border-radius: 18px;
+            box-shadow: 0 0 18px rgba(249, 115, 22, 0.12);
+        }
+
+        .streak-heading {
+            color: #fb923c;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .streak-subtitle {
+            color: #a1a1aa;
+            margin-bottom: 22px;
+        }
+
+        .streak-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .streak-card {
+            background: #292524;
+            border: 1px solid #44403c;
+            padding: 25px 15px;
+            border-radius: 13px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .streak-card:hover {
+            transform: translateY(-5px);
+            border-color: #f97316;
+        }
+
+        .streak-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .streak-card h3 {
+            font-size: 32px;
+            color: #fb923c;
+            margin-bottom: 9px;
+        }
+
+        .streak-card p {
+            color: #d6d3d1;
+            font-size: 14px;
+        }
+
+        .streak-message {
+            text-align: center;
+            margin-top: 22px;
+            color: #fdba74;
+            font-size: 14px;
+        }
+
+        /* CODING PROGRESS */
+
+        .progress-section {
+            max-width: 1100px;
+            margin: 20px auto 45px;
+            padding: 28px;
+            background: #111827;
+            border: 1px solid #29334b;
+            border-radius: 15px;
+        }
+
+        .progress-section h2 {
+            color: #c4b5fd;
+            margin-bottom: 25px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .total {
+            color: #a78bfa;
+        }
+
+        .solved {
+            color: #34d399;
+        }
+
+        .unsolved {
+            color: #fb923c;
+        }
+
+        .progress-label {
+            margin-top: 25px;
+            margin-bottom: 12px;
+            color: #c4b5fd;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            height: 15px;
+            background: #374151;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #34d399;
+            border-radius: 20px;
+            transition: width 0.5s;
+        }
+
+        .progress-text {
+            margin-top: 12px;
+            color: #34d399;
+            text-align: right;
+        }
+
+        /* QUESTIONS */
+
+        .section-title {
+            margin: 25px 0;
+            color: #c4b5fd;
+        }
+
+        .question-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .question {
+            background: #111827;
+            border: 1px solid #29334b;
+            padding: 25px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .question:hover {
+            transform: translateY(-5px);
+            border-color: #a78bfa;
+        }
+
+        .question h3 {
+            margin-bottom: 15px;
+        }
+
+        .question p {
+            color: #a1a1aa;
+            margin: 12px 0;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .difficulty {
+            color: #34d399 !important;
+            font-weight: bold;
+        }
+
+        .details-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 18px;
+            background: #7c3aed;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .details-btn:hover {
+            background: #6d28d9;
+        }
+
+        /* SEARCH */
+
+        .search-area {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .search-area input,
+        .search-area select {
+            padding: 14px;
+            background: #111827;
+            color: white;
+            border: 1px solid #7c3aed;
+            border-radius: 8px;
+        }
+
+        .search-area input {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .empty {
+            text-align: center;
+            color: #a1a1aa;
+            padding: 30px;
+        }
+
+        footer {
+            text-align: center;
+            color: #71717a;
+            margin-top: 60px;
+            padding: 20px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media(max-width: 750px) {
+
+            .streak-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .streak-card {
+                padding: 20px;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .daily-card,
+            .calendar-card,
+            .streak-section {
+                padding: 22px;
+            }
+
+            .navbar {
+                padding: 15px;
+            }
+
+            .navbar a {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">⚡ CodeMaster</div>
+
+        <div>
+
+            {% if user.is_authenticated %}
+
+                <span>Welcome, {{ user.username }}!</span>
+
+                <a href="{% url 'daily_challenge' %}">
+                    🔥 Daily Challenge
+                </a>
+
+                <a href="{% url 'daily_challenge_calendar' %}"
+                   class="calendar-nav">
+                    📅 Coding Calendar
+                </a>
+
+                <a href="{% url 'profile' %}">
+                    👤 Profile
+                </a>
+
+                <a href="{% url 'leaderboard' %}">
+                    🏆 Leaderboard
+                </a>
+                <a href="{% url 'notifications' %}">
+    🔔 Notifications
+</a>
+
+                <a href="{% url 'my_solved_questions' %}">
+                    My Solved Questions
+                </a>
+
+                <a href="{% url 'logout' %}">
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'register' %}">Register</a>
+
+                <a href="{% url 'login' %}">Login</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <h1>Welcome to CodeMaster 🚀</h1>
+
+        <p>
+            Learn Programming. Solve Problems.
+            Become a Better Developer.
+        </p>
+
+    </section>
+
+    {% if user.is_authenticated %}
+
+    <!-- DAILY CHALLENGE CARD -->
+
+    <section class="daily-card">
+
+        <div>
+            <h2>🔥 Daily Coding Challenge</h2>
+
+            <p>
+                One new challenge every day!
+                Solve problems, improve your skills
+                and earn rewards.
+            </p>
+
+            <p>⭐ Complete today's challenge and earn points!</p>
+        </div>
+
+        <div>
+            <a href="{% url 'daily_challenge' %}" class="daily-btn">
+                🚀 Start Challenge
+            </a>
+        </div>
+
+    </section>
+
+    <!-- CODING CALENDAR CARD -->
+
+    <section class="calendar-card">
+
+        <div class="calendar-info">
+
+            <h2>📅 Coding Calendar</h2>
+
+            <p>
+                Track your daily coding challenges!
+                <br>
+                View completed days, missed days,
+                upcoming challenges and your progress.
+            </p>
+
+        </div>
+
+        <div>
+
+            <a href="{% url 'daily_challenge_calendar' %}"
+               class="calendar-btn">
+                📅 Open Coding Calendar →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- CODING STREAK WIDGET -->
+
+    <section class="streak-section">
+
+        <h2 class="streak-heading">
+            🔥 My Coding Streak
+        </h2>
+
+        <p class="streak-subtitle">
+            Keep coding every day and build your developer habit!
+        </p>
+
+        <div class="streak-grid">
+
+            <!-- CURRENT STREAK -->
+
+            <div class="streak-card">
+
+                <div class="streak-icon">🔥</div>
+
+                <h3>{{ current_streak }}</h3>
+
+                <p>Current Streak (Days)</p>
+
+            </div>
+
+            <!-- LONGEST STREAK -->
+
+            <div class="streak-card">
+
+                <div class="streak-icon">🏆</div>
+
+                <h3>{{ longest_streak }}</h3>
+
+                <p>Longest Streak (Days)</p>
+
+            </div>
+
+            <!-- TOTAL CODING DAYS -->
+
+            <div class="streak-card">
+
+                <div class="streak-icon">📅</div>
+
+                <h3>{{ total_coding_days }}</h3>
+
+                <p>Total Coding Days</p>
+
+            </div>
+
+        </div>
+
+        <p class="streak-message">
+
+            {% if current_streak == 0 %}
+
+                💪 Start coding today to begin your streak!
+
+            {% elif current_streak < 3 %}
+
+                🌱 Great start! Keep coding every day!
+
+            {% elif current_streak < 7 %}
+
+                🔥 Amazing! Your coding habit is growing!
+
+            {% elif current_streak < 15 %}
+
+                ⭐ Excellent! You're becoming consistent!
+
+            {% else %}
+
+                👑 Incredible! You're a Coding Champion!
+
+            {% endif %}
+
+        </p>
+
+    </section>
+
+    <!-- CODING PROGRESS -->
+
+    <section class="progress-section">
+
+        <h2>📊 My Coding Progress</h2>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3 class="total">{{ total_questions }}</h3>
+                <p>Total Questions</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 class="solved">{{ solved_count }}</h3>
+                <p>Solved Questions</p>
+            </div>
+
+            <div class="stat-card">
+                <h3 class="unsolved">{{ unsolved_count }}</h3>
+                <p>Unsolved Questions</p>
+            </div>
+
+        </div>
+
+        <div class="progress-label">
+            Overall Completion
+        </div>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill"
+                 style="width: {{ progress }}%;">
+            </div>
+
+        </div>
+
+        <p class="progress-text">
+            {{ progress }}% Completed
+        </p>
+
+    </section>
+
+    {% endif %}
+
+    <!-- CODING QUESTIONS -->
+
+    <main>
+
+        <h2 class="section-title">
+            💻 Available Coding Questions
+        </h2>
+
+        <div class="search-area">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search coding questions..."
+            >
+
+            <select id="difficultyFilter">
+
+                <option value="all">All Difficulties</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+
+            </select>
+
+        </div>
+
+        <div class="question-container">
+
+            {% for question in questions %}
+
+                <div class="question"
+                     data-title="{{ question.title|lower }}"
+                     data-difficulty="{{ question.difficulty|lower }}">
+
+                    <h3>{{ question.title }}</h3>
+
+                    <p>{{ question.description }}</p>
+
+                    <p class="difficulty">
+                        Difficulty: {{ question.difficulty }}
+                    </p>
+
+                    <p>Input: {{ question.sample_input }}</p>
+
+                    <p>Output: {{ question.sample_output }}</p>
+
+                    <a class="details-btn"
+                       href="{% url 'question_detail' question.id %}">
+                        View Details →
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty">
+                    <h3>No coding questions available yet.</h3>
+                    <p>Please check again later.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 CodeMaster | Keep Learning, Keep Coding.
+    </footer>
+
+    <!-- SEARCH AND FILTER -->
+
+    <script>
+
+        const searchInput =
+            document.getElementById("searchInput");
+
+        const difficultyFilter =
+            document.getElementById("difficultyFilter");
+
+        const questions = document.querySelectorAll(
+            ".question-container .question"
+        );
+
+        function filterQuestions() {
+
+            const searchValue =
+                searchInput.value.toLowerCase();
+
+            const difficultyValue =
+                difficultyFilter.value;
+
+            questions.forEach(function(question) {
+
+                const title = question.dataset.title;
+
+                const difficulty =
+                    question.dataset.difficulty;
+
+                const matchesSearch =
+                    title.includes(searchValue);
+
+                const matchesDifficulty =
+                    difficultyValue === "all" ||
+                    difficulty === difficultyValue;
+
+                question.style.display =
+                    matchesSearch && matchesDifficulty
+                    ? "block"
+                    : "none";
+
+            });
+
+        }
+
+        searchInput.addEventListener(
+            "input",
+            filterQuestions
+        );
+
+        difficultyFilter.addEventListener(
+            "change",
+            filterQuestions
+        );
+
+    </script>
+
+</body>
+</html>

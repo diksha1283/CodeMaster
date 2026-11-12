@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CodeMaster | Notifications</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080b14;
+            color: white;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .back {
+            display: inline-block;
+            background: #20283a;
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #9299aa;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-weight: bold;
+        }
+
+        .read-all {
+            background: #22c55e;
+            color: #06120a;
+        }
+
+        .stats {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: #111827;
+            border: 1px solid #263247;
+            padding: 20px;
+            border-radius: 12px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-card h2 {
+            color: #22c55e;
+            margin-top: 10px;
+        }
+
+        .notification {
+            background: #111827;
+            border: 1px solid #263247;
+            border-left: 4px solid #64748b;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            transition: 0.3s;
+        }
+
+        .notification:hover {
+            transform: translateY(-3px);
+            border-color: #6366f1;
+        }
+
+        .notification.unread {
+            background: #15221f;
+            border-left-color: #22c55e;
+        }
+
+        .notification.read {
+            opacity: 0.7;
+        }
+
+        .emoji {
+            font-size: 27px;
+        }
+
+        .content {
+            flex: 1;
+        }
+
+        .content h3 {
+            margin-bottom: 9px;
+        }
+
+        .content p {
+            color: #a5adbd;
+            line-height: 1.6;
+        }
+
+        .time {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 10px;
+            display: block;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #22c55e;
+        }
+
+        .mark-read {
+            background: #263247;
+            color: #22c55e;
+            margin-top: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            color: #9299aa;
+            padding: 45px 20px;
+            background: #111827;
+            border-radius: 12px;
+            border: 1px solid #263247;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'profile' %}" class="back">
+        ← Back to Profile
+    </a>
+
+    <div class="top">
+
+    <div>
+        <h1>
+            🔔 Notifications
+
+            {% if unread_count > 0 %}
+                <span style="
+                    background: #ef4444;
+                    color: white;
+                    font-size: 14px;
+                    padding: 5px 10px;
+                    border-radius: 20px;
+                    vertical-align: middle;
+                ">
+                    {{ unread_count }} New
+                </span>
+            {% endif %}
+        </h1>
+
+        <p class="subtitle">
+            Stay updated with your coding journey!
+        </p>
+    </div>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+
+        {% if unread_count > 0 %}
+
+        <form method="POST"
+              action="{% url 'mark_all_notifications_read' %}">
+
+            {% csrf_token %}
+
+            <button type="submit" class="read-all">
+                ✓ Mark All as Read
+            </button>
+
+        </form>
+
+        {% endif %}
+
+        {% if total_count > 0 %}
+
+        <form method="POST"
+              action="{% url 'delete_all_notifications' %}"
+              onsubmit="return confirm('Are you sure you want to delete ALL notifications?');">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    style="background:#ef4444; color:white;">
+                🗑️ Delete All
+            </button>
+
+        </form>
+
+        {% endif %}
+
+    </div>
+
+</div>
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            Total Notifications
+            <h2>{{ total_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            Unread
+            <h2>{{ unread_count }}</h2>
+        </div>
+
+        <div class="stat-card">
+            Read
+            <h2>{{ read_count }}</h2>
+        </div>
+
+    </div>
+
+    <!-- NOTIFICATION LIST -->
+
+    <div id="notificationList">
+
+        {% for notification in notifications %}
+
+        <div class="notification
+            {% if notification.is_read %}read{% else %}unread{% endif %}">
+
+            <div class="emoji">
+
+                {% if notification.notification_type == 'badge' %}
+                    🏆
+
+                {% elif notification.notification_type == 'streak' %}
+                    🔥
+
+                {% elif notification.notification_type == 'challenge' %}
+                    💻
+
+                {% elif notification.notification_type == 'reminder' %}
+                    🔔
+
+                {% else %}
+                    📢
+
+                {% endif %}
+
+            </div>
+
+            <div class="content">
+
+                <h3>{{ notification.title }}</h3>
+
+                <p>{{ notification.message }}</p>
+
+                <span class="time">
+                    🕒 {{ notification.created_at|date:"d M Y, h:i A" }}
+                </span>
+
+                {% if notification.is_read %}
+
+                    <span class="status">
+                        ✓ Read
+                    </span>
+
+                {% else %}
+
+                    <form method="POST"
+                          action="{% url 'mark_notification_read' notification.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="mark-read">
+                            ✓ Mark as Read
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+            <form method="POST"
+      action="{% url 'delete_notification' notification.id %}"
+      onsubmit="return confirm('Are you sure you want to delete this notification?');">
+
+    {% csrf_token %}
+
+    <button type="submit"
+            style="background:#ef4444; color:white; margin-top:12px;">
+        🗑️ Delete
+    </button>
+
+</form>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty">
+
+            <div style="font-size:50px; margin-bottom:15px;">
+                🎉
+            </div>
+
+            <h2>No Notifications Yet!</h2>
+
+            <p style="margin-top:12px;">
+                Start solving coding problems to receive notifications.
+            </p>
+
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div style="text-align:center; color:#64748b; margin-top:35px;">
+        Made with ❤️ by CodeMaster
+        <br><br>
+        Keep Coding. Keep Growing. 🚀
+    </div>
+
+</div>
+
+</body>
+</html>

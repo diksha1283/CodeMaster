@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - CodeMaster</title>
+</head>
+<body>
+    <h1>Create Your Account</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already have an account?</p>
+    <a href="{% url 'login' %}">Login Here</a>
+
+    <br><br>
+    <a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

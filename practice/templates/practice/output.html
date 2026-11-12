@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Code Output - CodeMaster</title>
+
+    <style>
+        body {
+            background: #f3e8ff;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #6b21a8;
+        }
+
+        .section {
+            background: #f8f5ff;
+            padding: 18px;
+            margin: 18px 0;
+            border-radius: 12px;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            background: #f3e8ff;
+            color: #6b21a8;
+        }
+
+        .accepted {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .wrong {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .test-card {
+            border: 1px solid #e9d5ff;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 12px;
+        }
+
+        .passed {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .failed {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .summary {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .summary div {
+            background: #f8f5ff;
+            padding: 18px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 110px;
+        }
+
+        .summary h2 {
+            color: #7e22ce;
+        }
+
+        a {
+            display: inline-block;
+            background: #7e22ce;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        a:hover {
+            background: #581c87;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>💻 Code Execution Result</h1>
+
+    <div class="section">
+        <h3>Execution Status</h3>
+
+        <div class="status
+        {% if status == 'Accepted' %}accepted
+        {% elif status == 'Wrong Answer' %}wrong
+        {% endif %}">
+
+            {% if status == 'Accepted' %}
+                ✓ ACCEPTED
+            {% elif status == 'Wrong Answer' %}
+                ✗ WRONG ANSWER
+            {% else %}
+                {{ status }}
+            {% endif %}
+
+        </div>
+    </div>
+
+    {% if results %}
+
+    <div class="section">
+        <h3>📊 Test Case Summary</h3>
+
+        <div class="summary">
+
+            <div>
+                <h2>{{ total_count }}</h2>
+                Total Tests
+            </div>
+
+            <div>
+                <h2 style="color:green;">
+                    {{ passed_count }}
+                </h2>
+                Passed
+            </div>
+
+            <div>
+                <h2 style="color:red;">
+                    {{ failed_count }}
+                </h2>
+                Failed
+            </div>
+
+        </div>
+    </div>
+
+    <h2 style="color:#6b21a8;">Test Case Details</h2>
+
+    {% for test in results %}
+
+    <div class="test-card">
+
+        <h3>Test Case {{ test.test_number }}</h3>
+
+        {% if test.passed %}
+            <p class="passed">✓ PASSED</p>
+        {% else %}
+            <p class="failed">✗ FAILED</p>
+        {% endif %}
+
+        <b>Input:</b>
+        <pre>{{ test.input }}</pre>
+
+        <b>Expected Output:</b>
+        <pre>{{ test.expected|default:"Not checked" }}</pre>
+
+        <b>Actual Output:</b>
+        <pre>{{ test.actual|default:"No output" }}</pre>
+
+        {% if test.error %}
+            <b>Error:</b>
+            <pre class="failed">{{ test.error }}</pre>
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+
+    {% else %}
+
+    <div class="section">
+        <h3>Program Output</h3>
+        <pre>{{ output|default:"No output produced." }}</pre>
+    </div>
+
+    <div class="section">
+        <h3>Error / Compilation Message</h3>
+        <pre class="failed">{{ error|default:"No errors." }}</pre>
+    </div>
+
+    {% endif %}
+
+    <a href="{% url 'home' %}">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

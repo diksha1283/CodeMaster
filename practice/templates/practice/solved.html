@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Solved Questions - CodeMaster</title>
+
+    <style>
+        body {
+            background: #f3e8ff;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #6b21a8;
+        }
+
+        .question {
+            background: #f8f5ff;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #16a34a;
+        }
+
+        .badge {
+            color: green;
+            font-weight: bold;
+        }
+
+        a {
+            color: #7e22ce;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✓ My Solved Questions</h1>
+
+    <p>Here are the coding questions you have solved.</p>
+
+    {% for item in solved_questions %}
+
+        <div class="question">
+
+            <h3>{{ item.question.title }}</h3>
+
+            <p>
+                Difficulty: {{ item.question.difficulty }}
+            </p>
+
+            <p class="badge">✓ Solved</p>
+
+            <p>
+                Solved on: {{ item.solved_at|date:"d M Y" }}
+            </p>
+
+            <a href="{% url 'question_detail' item.question.id %}">
+                View Question
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>You haven't solved any questions yet.</p>
+
+        <a href="{% url 'home' %}">Start Solving Questions</a>
+
+    {% endfor %}
+
+    <br><br>
+
+    <a href="{% url 'home' %}">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Database
+db.sqlite3
+*.sqlite3
+
+# Secret files
+.env
+.env.*
+settings_backup.py
+
+# Generated files
+staticfiles/
+media/
+
+# Test scripts
+test_judge0.py
+test_judge0.py'
+
+# Editor
+.vscode/
+
+# Django secret backup
+config/settings_backup.py
+settings_backup.py
+
+# Environment files
+.env

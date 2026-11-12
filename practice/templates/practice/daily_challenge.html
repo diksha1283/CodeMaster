@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daily Challenge | CodeMaster</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #17152d, #29204b, #39245d);
+            color: white;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #c4b5fd;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        .navbar a:hover {
+            color: #c4b5fd;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 22px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #6d28d9;
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin: 22px 0 12px;
+        }
+
+        .subtitle {
+            color: #c4b5fd;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .detail {
+            background: #332653;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .points {
+            color: #facc15;
+        }
+
+        .question-box {
+            background: rgba(0,0,0,0.2);
+            padding: 22px;
+            border-radius: 15px;
+            margin: 25px 0;
+            line-height: 1.8;
+        }
+
+        .question-box h3 {
+            color: #c4b5fd;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            padding: 17px;
+            background: #332653;
+            border-radius: 12px;
+            margin: 22px 0;
+        }
+
+        .completed {
+            color: #86efac;
+        }
+
+        .pending {
+            color: #facc15;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, #9333ea, #6366f1);
+            color: white;
+            padding: 15px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(147,51,234,0.4);
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #c4b5fd;
+            text-decoration: none;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 10px;
+            color: #ddd6fe;
+        }
+
+        @media(max-width: 600px) {
+            .card {
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .navbar a {
+                margin-left: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <nav class="navbar">
+
+        <div class="logo">💻 CodeMaster</div>
+
+        <div>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'profile' %}">Profile</a>
+            <a href="{% url 'leaderboard' %}">Leaderboard</a>
+        </div>
+
+    </nav>
+
+    <div class="card">
+
+        {% if challenge %}
+
+            <span class="tag">🔥 DAILY CODING CHALLENGE</span>
+
+            <h1>Today's Challenge</h1>
+
+            <p class="subtitle">
+                Challenge yourself every day.
+                Practice coding and improve your programming skills!
+            </p>
+
+            <div class="details">
+
+                <div class="detail">
+                    📅 {{ challenge.challenge_date|date:"d M Y" }}
+                </div>
+
+                <div class="detail">
+                    🎯 {{ challenge.question.difficulty }}
+                </div>
+
+                <div class="detail points">
+                    ⭐ {{ challenge.points }} Points
+                </div>
+
+            </div>
+
+            <div class="question-box">
+
+                <h3>{{ challenge.question.title }}</h3>
+
+                <p>
+                    {{ challenge.question.description|linebreaksbr }}
+                </p>
+
+                <br>
+
+                <h3>Sample Input</h3>
+
+                <pre>{{ challenge.question.sample_input }}</pre>
+
+                <br>
+
+                <h3>Sample Output</h3>
+
+                <pre>{{ challenge.question.sample_output }}</pre>
+
+            </div>
+
+            <div class="status">
+
+                {% if is_completed %}
+
+                    <h3 class="completed">
+                        ✅ Challenge Completed!
+                    </h3>
+
+                    <p>
+                        Great job! You have already solved this question.
+                    </p>
+
+                {% else %}
+
+                    <h3 class="pending">
+                        ⏳ Challenge Pending
+                    </h3>
+
+                    <p>
+                        Solve today's challenge to complete it!
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+            {% if not is_completed %}
+
+                <a
+                    href="{% url 'question_detail' challenge.question.id %}"
+                    class="btn"
+                >
+                    🚀 Solve Challenge
+                </a>
+
+            {% endif %}
+
+        {% else %}
+
+            <div class="empty">
+
+                <h1>🎯 No Challenge Today</h1>
+
+                <p>
+                    Today's challenge has not been added yet.
+                    Please check again later!
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        <a href="{% url 'home' %}" class="back">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

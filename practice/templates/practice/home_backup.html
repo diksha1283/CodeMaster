@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CodeMaster</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3e8ff;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #6b21a8;
+            text-align: center;
+        }
+
+        .navbar {
+            text-align: right;
+            margin-bottom: 25px;
+        }
+
+        .navbar a {
+            background: #6b21a8;
+            color: white;
+            padding: 10px 18px;
+            margin: 5px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .question {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 12px;
+            max-width: 650px;
+        }
+
+        .difficulty {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<script>
+
+const searchInput = document.getElementById("searchInput");
+const difficultyFilter = document.getElementById("difficultyFilter");
+
+function filterQuestions() {
+
+    const searchText = searchInput.value.toLowerCase();
+    const difficulty = difficultyFilter.value;
+
+    const questions = document.querySelectorAll(".question");
+
+    questions.forEach(function(card) {
+
+        const title = card.dataset.title;
+        const level = card.dataset.difficulty;
+
+        const matchesSearch = title.includes(searchText);
+
+        const matchesDifficulty =
+            difficulty === "all" || level === difficulty;
+
+        card.style.display =
+            matchesSearch && matchesDifficulty ? "block" : "none";
+
+    });
+}
+
+searchInput.addEventListener("input", filterQuestions);
+difficultyFilter.addEventListener("change", filterQuestions);
+
+</script>
+
+<body>
+
+    <div class="navbar">
+        {% if user.is_authenticated %}
+            Welcome, {{ user.username }}!
+            <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'register' %}">Register</a>
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </div>
+
+    <h1>Welcome to CodeMaster</h1>
+    <h2>Available Coding Questions</h2>
+
+    {% for question in questions %}
+        <div class="question">
+            <h3>{{ question.title }}</h3>
+            <p>{{ question.description }}</p>
+
+            <p class="difficulty">
+                Difficulty: {{ question.difficulty }}
+            </p>
+
+            <p>Input: {{ question.sample_input }}</p>
+            <p>Output: {{ question.sample_output }}</p>
+
+            <a href="{% url 'question_detail' question.id %}">
+                View Details
+            </a>
+        </div>
+    {% empty %}
+        <p>No coding questions available yet.</p>
+    {% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | CodeMaster</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080b14;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 30px 6%;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .back {
+            display: inline-block;
+            color: #a5b4fc;
+            text-decoration: none;
+            margin-bottom: 25px;
+        }
+
+        .back:hover {
+            color: #ffffff;
+        }
+
+        .heading {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            margin-bottom: 30px;
+        }
+
+        .profile-card {
+            background: #121a2b;
+            border: 1px solid #25334d;
+            border-radius: 18px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        .profile-info h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .profile-info p {
+            color: #9ca3af;
+        }
+
+        .section-title {
+            font-size: 23px;
+            margin: 30px 0 18px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: #121a2b;
+            border: 1px solid #25334d;
+            border-radius: 15px;
+            padding: 22px;
+        }
+
+        .stat-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h3 {
+            color: #9ca3af;
+            font-size: 14px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h2 {
+            font-size: 29px;
+            color: #ffffff;
+        }
+
+        .progress-card {
+            background: #121a2b;
+            border: 1px solid #25334d;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #273449;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6366f1, #06b6d4);
+            border-radius: 20px;
+            width: {{ progress|default:0 }}%;
+        }
+
+        .badges {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .badge-card {
+            background: #121a2b;
+            border: 1px solid #25334d;
+            border-radius: 15px;
+            padding: 23px 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .badge-card:hover {
+            transform: translateY(-5px);
+            border-color: #6366f1;
+        }
+
+        .badge-card.locked {
+            opacity: 0.45;
+            filter: grayscale(1);
+        }
+
+        .badge-icon {
+            font-size: 43px;
+            margin-bottom: 14px;
+        }
+
+        .badge-card h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .badge-card p {
+            color: #9ca3af;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .badge-status {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #123c2d;
+            color: #4ade80;
+        }
+
+        .locked .badge-status {
+            background: #303747;
+            color: #cbd5e1;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            margin-top: 40px;
+            padding: 20px;
+        }
+
+        @media(max-width: 750px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .badges {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 480px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            .stats,
+            .badges {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                padding: 20px;
+            }
+
+            .heading {
+                font-size: 26px;
+            }
+        }
+
+        .celebration {
+    background: linear-gradient(135deg, #312e81, #164e63);
+    border: 1px solid #818cf8;
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.celebration h2 {
+    color: #fde68a;
+    margin-bottom: 12px;
+}
+
+.celebration h1 {
+    color: #67e8f9;
+    margin: 15px 0;
+    font-size: 25px;
+}
+
+.celebration p {
+    color: #e0e7ff;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+ <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+
+    <a href="/" class="back" style="margin-bottom:0;">
+        ← Back to Home
+    </a>
+
+    <a href="{% url 'notifications' %}"
+       style="
+       position:relative;
+       text-decoration:none;
+       font-size:27px;
+       color:white;
+       background:#121a2b;
+       padding:10px 16px;
+       border:1px solid #25334d;
+       border-radius:12px;
+       ">
+
+        🔔
+
+        {% if unread_count > 0 %}
+        <span style="
+            position:absolute;
+            top:-7px;
+            right:-7px;
+            background:#ef4444;
+            color:white;
+            font-size:12px;
+            font-weight:bold;
+            border-radius:50%;
+            min-width:21px;
+            height:21px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:2px;
+        ">
+            {{ unread_count }}
+        </span>
+        {% endif %}
+
+    </a>
+
+</div>
+    <h1 class="heading">👤 My Profile</h1>
+    <p class="subtitle">
+        Track your coding journey and celebrate your achievements!
+    </p>
+
+    <!-- PROFILE INFORMATION -->
+
+    <div class="profile-card">
+
+        <div class="avatar">
+            {{ request.user.username|first|upper }}
+        </div>
+
+        <div class="profile-info">
+            <h2>{{ request.user.username }}</h2>
+            <p>🚀 CodeMaster Developer</p>
+            <p>Keep learning. Keep coding.</p>
+        </div>
+
+    </div>
+
+    <!-- CODING STATISTICS -->
+
+    <h2 class="section-title">📊 Coding Statistics</h2>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">💻</div>
+            <h3>Total Solved</h3>
+            <h2>{{ total_solved }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <h3>Current Streak</h3>
+            <h2>{{ current_streak }} Days</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <h3>Longest Streak</h3>
+            <h2>{{ longest_streak }} Days</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <h3>Total Coding Days</h3>
+            <h2>{{ total_coding_days }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <h3>Total Points</h3>
+            <h2>{{ points }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🥇</div>
+            <h3>Leaderboard Rank</h3>
+            <h2>#{{ user_rank }}</h2>
+        </div>
+
+    </div>
+
+    <!-- DIFFICULTY STATISTICS -->
+
+    <h2 class="section-title">🎯 Difficulty Progress</h2>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">🟢</div>
+            <h3>Easy Problems</h3>
+            <h2>{{ easy_solved }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🟡</div>
+            <h3>Medium Problems</h3>
+            <h2>{{ medium_solved }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔴</div>
+            <h3>Hard Problems</h3>
+            <h2>{{ hard_solved }}</h2>
+        </div>
+
+    </div>
+
+    <!-- OVERALL PROGRESS -->
+
+    <div class="progress-card">
+
+        <div class="progress-info">
+            <h3>📈 Overall Coding Progress</h3>
+            <strong>{{ progress }}%</strong>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <p style="color:#9ca3af; margin-top:12px;">
+            {{ total_solved }} out of {{ total_questions }} questions solved.
+        </p>
+
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+
+    <!-- BADGE PROGRESS TRACKING -->
+
+<h2 class="section-title">🎯 Next Achievement</h2>
+
+{% if congratulations %}
+
+<div class="celebration">
+    <h2>🎉 {{ congratulations }}</h2>
+
+    {% if is_master_coder %}
+        <h1>💎 MASTER CODER UNLOCKED 💎</h1>
+        <p>You are officially a CodeMaster legend!</p>
+    {% endif %}
+</div>
+
+{% endif %}
+
+<div class="progress-card">
+
+    {% if next_badge %}
+
+        <div class="progress-info">
+            <h3>
+                {{ next_badge.icon }}
+                {{ next_badge.name }}
+            </h3>
+
+            <strong>
+                {{ next_badge.progress }}%
+            </strong>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill"
+                 style="width: {{ next_badge.progress }}%;">
+            </div>
+        </div>
+
+        <p style="color:#9ca3af; margin-top:15px;">
+            Current streak: {{ current_streak }}
+            / {{ next_badge.target }} days
+        </p>
+
+        <p style="color:#a5b4fc; margin-top:8px;">
+            🔥 {{ next_badge.remaining }} more days
+            to unlock this badge!
+        </p>
+
+    {% else %}
+
+        <h2>🏆 All Streak Badges Unlocked!</h2>
+        <p>You have achieved every streak milestone!</p>
+
+    {% endif %}
+
+</div>
+
+<!-- EXISTING ACHIEVEMENTS -->
+
+<h2 class="section-title">🏆 Achievements & Badges</h2>
+
+    <div class="badges">
+
+        {% for achievement in achievements %}
+
+            <div class="badge-card {% if not achievement.unlocked %}locked{% endif %}">
+
+                <div class="badge-icon">
+                    {{ achievement.icon }}
+                </div>
+
+                <h3>{{ achievement.name }}</h3>
+
+                <p>{{ achievement.description }}</p>
+
+                {% if achievement.unlocked %}
+                    <span class="badge-status">
+                        ✓ Unlocked
+                    </span>
+                {% else %}
+                    <span class="badge-status">
+                        🔒 Locked
+                    </span>
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p>No achievements available yet. Start coding!</p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="footer">
+        Made with ❤️ by CodeMaster
+        <br><br>
+        Keep Coding. Keep Growing. 🚀
+    </div>
+
+</div>
+
+</body>
+</html>
