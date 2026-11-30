@@ -1,133 +1,100 @@
-CodeMaster – Online Coding Practice Platform
+💻 CodeMaster – Online Coding Practice Platform
 
-A web-based coding practice platform developed using Python and Django. CodeMaster helps students improve their programming and problem-solving skills through coding questions, online code execution, daily challenges, and progress tracking.
+CodeMaster is a web-based coding practice platform developed using Python and Django. It helps users improve their programming skills by solving coding questions, submitting solutions, and tracking their coding progress.
 
-About the Project
-
-CodeMaster is designed for students and beginner programmers who want to practice coding, improve their logical thinking, and monitor their programming progress.
-
-Features
+🚀 Features
 
 - User Registration and Login
-- Coding Questions with Easy, Medium and Hard difficulty levels
+- Interactive Dashboard
+- Coding Questions with Easy, Medium and Hard Difficulty Levels
 - Search and Filter Coding Questions
-- Online Code Execution using Judge0 API
-- Automated Test Case Evaluation
-- Automatic Solved Question Tracking
+- Code Submission and Execution using Judge0 API
+- Support for Python, Java and C++
+- Sample Test Cases
+- Track Solved Questions
+- Leaderboard System
+- User Profile and Points System
 - Daily Coding Challenges
-- Coding Calendar
-- Coding Streak Tracking
-- Points and Achievement Badges
-- User Profile and Progress Tracking
-- Leaderboard
-- Notification System
+- Coding Activity and Streak Tracking
+- Notifications
 
-Technologies Used
+🛠️ Technologies Used
 
 Technology| Purpose
-Python| Programming language
-Django| Web framework
-HTML| Web page structure
-CSS| Styling and user interface
-JavaScript| Frontend functionality
-SQLite| Database
-Judge0 API| Online code execution
-Git and GitHub| Version control
+Python| Backend Programming
+Django| Web Framework
+HTML| Page Structure
+CSS| Styling
+JavaScript| Frontend Interactivity
+SQLite / PostgreSQL| Database
+Judge0 API| Code Execution
+Git & GitHub| Version Control
+Render| Deployment
 
-Project Structure
+📂 Project Structure
 
 CodeMaster/
 │
 ├── config/
-│   ├── settings.py
-│   ├── urls.py
-│   └── wsgi.py
-│
 ├── practice/
-│   ├── migrations/
-│   ├── templates/
-│   ├── static/
-│   ├── models.py
-│   ├── views.py
-│   └── urls.py
-│
+├── questions.json
 ├── manage.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 
-Installation and Setup
+⚙️ Installation and Setup
 
-1. Clone the Repository
+Follow these steps to run CodeMaster locally.
+
+1. Clone the repository
 
 git clone https://github.com/diksha1283/CodeMaster.git
 
-2. Open the Project Folder
+2. Open the project folder
 
 cd CodeMaster
 
-3. Create a Virtual Environment
+3. Create a virtual environment
 
 python -m venv venv
 
-4. Activate Virtual Environment (Windows PowerShell)
+4. Activate the virtual environment
 
-venv\Scripts\Activate.ps1
+Windows:
 
-5. Install Dependencies
+venv\Scripts\activate
+
+5. Install dependencies
 
 python -m pip install -r requirements.txt
 
-6. Configure Environment Variables
-
-Create a ".env" file in the project root directory and add:
-
-DJANGO_SECRET_KEY=your-generated-secret-key
-
-Generate a new secret key for your own local setup. Never upload your ".env" file to GitHub.
-
-7. Apply Database Migrations
+6. Apply database migrations
 
 python manage.py migrate
 
-8. Run the Development Server
+7. Start the development server
 
 python manage.py runserver
 
-Open your browser:
+8. Open in your browser
 
 http://127.0.0.1:8000/
 
-Learning Outcomes
+🎯 Project Objective
 
-- Practical experience with Python and Django.
-- Understanding of database management.
-- Implementation of user authentication.
-- Working with external APIs.
-- Understanding of CRUD operations.
-- Experience with Git and GitHub.
-- Development of a full-stack web application.
+The main objective of CodeMaster is to provide a user-friendly platform where students and programming enthusiasts can practice coding, improve problem-solving skills, and monitor their learning progress.
 
-Future Improvements
-
-- Deploy the platform online.
-- Add more coding problems.
-- Add additional programming languages.
-- Improve analytics and performance tracking.
-- Introduce additional learning resources.
-
-Author
+👩‍💻 Developer
 
 Diksha Misal
 
-Computer Engineering Student
-
-GitHub: https://github.com/diksha1283
+- GitHub: "@diksha1283" (https://github.com/diksha1283)
+- Project: "CodeMaster Repository" (https://github.com/diksha1283/CodeMaster)
 
 ---
 
-Developed as a learning and portfolio project to improve programming and software development skills.
-
+⭐ If you find this project interesting, feel free to explore the repository!
 🌐 Live Demo
 
 CodeMaster is deployed on Render.
