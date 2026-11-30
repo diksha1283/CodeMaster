@@ -1,0 +1,24 @@
+[
+{
+  "model": "practice.codingquestion",
+  "pk": 5,
+  "fields": {
+    "title": "add two numbers",
+    "description": "given two integers , write a program to calculate and print their sum.",
+    "difficulty": "Easy",
+    "sample_input": "5 3",
+    "sample_output": "8"
+  }
+},
+{
+  "model": "practice.codingquestion",
+  "pk": 6,
+  "fields": {
+    "title": "find the square",
+    "description": "write a program to find the square of a number.",
+    "difficulty": "Easy",
+    "sample_input": "10",
+    "sample_output": "100"
+  }
+}
+]

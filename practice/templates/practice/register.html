@@ -1,23 +1,204 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - CodeMaster</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #080b1f, #24104b, #102c54);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            color: white;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 450px;
+            padding: 38px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 34px;
+            font-weight: bold;
+            color: #c4a5ff;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #c5c6df;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .form-fields p {
+            margin-bottom: 17px;
+        }
+
+        .form-fields label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e1d9ff;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-fields input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #66518e;
+            border-radius: 10px;
+            outline: none;
+            background: rgba(255,255,255,0.09);
+            color: white;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .form-fields input:focus {
+            border-color: #b18aff;
+            box-shadow: 0 0 12px rgba(177,138,255,0.4);
+        }
+
+        .form-fields input::placeholder {
+            color: #b8b2ca;
+        }
+
+        .form-fields ul {
+            color: #ff9fae;
+            font-size: 12px;
+            margin: 8px 0 0 18px;
+        }
+
+        .form-fields .helptext {
+            display: block;
+            color: #bbb5d1;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .form-fields .errorlist {
+            color: #ff9fae;
+            margin: 7px 0;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #8b5cf6, #3b82f6, #ec4899);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(139,92,246,0.4);
+        }
+
+        .login-text {
+            text-align: center;
+            margin-top: 24px;
+            color: #d2c9e9;
+            font-size: 14px;
+        }
+
+        a {
+            color: #c4a5ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: #ff8bd1;
+        }
+
+        .home-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 25px 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Create Your Account</h1>
 
-    <form method="POST">
-        {% csrf_token %}
+    <div class="register-container">
 
-        {{ form.as_p }}
+        <div class="logo">💻 CodeMaster</div>
 
-        <button type="submit">Register</button>
-    </form>
+        <p class="subtitle">Your coding journey starts here!</p>
 
-    <p>Already have an account?</p>
-    <a href="{% url 'login' %}">Login Here</a>
+        <h1>Create Account</h1>
 
-    <br><br>
-    <a href="{% url 'home' %}">Back to Home</a>
+        <p class="subtitle">
+            Join CodeMaster and improve your coding skills.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-fields">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-fields">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="register-btn">
+                Create My Account →
+            </button>
+        </form>
+
+        <p class="login-text">
+            Already have an account?
+            <a href="{% url 'login' %}">Login Here</a>
+        </p>
+
+        <a href="{% url 'home' %}" class="home-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
 </body>
 </html>

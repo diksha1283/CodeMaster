@@ -1,24 +1,191 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login - CodeMaster</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #080b1f, #24104b, #102c54);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+            backdrop-filter: blur(15px);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 34px;
+            font-weight: bold;
+            color: #c4a5ff;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #c5c6df;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-fields p {
+            margin-bottom: 20px;
+        }
+
+        .form-fields label {
+            display: block;
+            color: #e1d9ff;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .form-fields input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #66518e;
+            border-radius: 10px;
+            outline: none;
+            background: rgba(255,255,255,0.09);
+            color: white;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .form-fields input:focus {
+            border-color: #b18aff;
+            box-shadow: 0 0 12px rgba(177,138,255,0.4);
+        }
+
+        .form-fields input::placeholder {
+            color: #b8b2ca;
+        }
+
+        .form-fields .errorlist {
+            color: #ff9fae;
+            font-size: 12px;
+            margin: 8px 0;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #8b5cf6, #3b82f6, #ec4899);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(139,92,246,0.4);
+        }
+
+        .register-text {
+            text-align: center;
+            margin-top: 25px;
+            color: #d2c9e9;
+            font-size: 14px;
+        }
+
+        a {
+            color: #c4a5ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: #ff8bd1;
+        }
+
+        .home-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 28px 22px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Welcome Back to CodeMaster!</h1>
+    <div class="login-container">
 
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
+        <div class="logo">💻 CodeMaster</div>
 
-        <button type="submit">Login</button>
-    </form>
+        <h1>Welcome Back!</h1>
 
-    <p>Don't have an account?</p>
-    <a href="{% url 'register' %}">Register Here</a>
+        <p class="subtitle">
+            Login to continue your coding journey 🚀
+        </p>
 
-    <br><br>
-    <a href="{% url 'home' %}">Back to Home</a>
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-fields">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-fields">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login to CodeMaster →
+            </button>
+        </form>
+
+        <p class="register-text">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register Here</a>
+        </p>
+
+        <a href="{% url 'home' %}" class="home-link">
+            ← Back to Home
+        </a>
+
+    </div>
 
 </body>
 </html>
