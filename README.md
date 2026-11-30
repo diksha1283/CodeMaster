@@ -127,3 +127,11 @@ GitHub: https://github.com/diksha1283
 ---
 
 Developed as a learning and portfolio project to improve programming and software development skills.
+
+🌐 Live Demo
+
+CodeMaster is deployed on Render.
+
+🚀 Live Website: https://codemaster-1-nf00.onrender.com
+
+💻 GitHub Repository: https://github.com/diksha1283/CodeMaster
